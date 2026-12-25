@@ -20,9 +20,10 @@ Class ClassPhraseMenu {
     }
   }
 
-  AddPhrase(key, title := "", body := "", isExecutable := false, iconFile := "", iconNumber := 0) {
+  ; menuPath: node keys from the top menu, when the menu position should differ from the shortcut key
+  AddPhrase(key, title := "", body := "", isExecutable := false, iconFile := "", iconNumber := 0, menuPath := "") {
     key := Trim(key)
-    keyParts := StrSplit(key, "")
+    keyParts := menuPath ? menuPath.Clone() : StrSplit(key, "")
     phrase := ClassPhrase(title, body, isExecutable, iconFile, iconNumber)
     this.phraseShortcutMap[key] := phrase
     this.AddToOrderedMapRecursive(this.topPhrase, keyParts, phrase)
